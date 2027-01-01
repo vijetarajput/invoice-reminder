@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+token*.json
+
+# Real client data: only the invented sample may be committed
+*.csv
+*.xlsx
+*.xls
+!templates/sample-invoices.csv
+
+# Dependencies and builds
+node_modules/
+dist/
+build/
+.next/
+coverage/
+__pycache__/
+.venv/
+
+# Logs, system and editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
