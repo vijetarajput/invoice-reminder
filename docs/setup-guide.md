@@ -1,62 +1,87 @@
 # Pilot setup guide
 
-**Status: partly ready.** You can prepare the sheet and emails today. The Make scenario has not been built yet, so no reminders are sent.
+This guide sets up daily invoice reminders with Google Sheets, Make and Gmail. You don't need to write code.
 
 ## What you need
 
-- A Google account with Gmail and Google Sheets
-- A [Make](https://www.make.com) account
-- Your own payment link, for example from your payment provider
+- A Google account, with Gmail for sending the reminders
+- A [Make](https://www.make.com) account. The free plan allowed two active scenarios and 1,000 credits a month in January 2027.
 - Two email addresses of your own for testing
 
-## 1. Prepare the sheet
+## 1. Add the sheet to Google Drive
 
-1. Create a blank Google Sheet.
-2. Choose **File > Import > Upload** and select [`sample-invoices.csv`](../templates/sample-invoices.csv).
-3. Check that the columns match this table. Keep the names exactly as written.
+1. Download [`invoice-reminder-sheet.xlsx`](../templates/invoice-reminder-sheet.xlsx) and upload it to Google Drive.
+2. Open it and choose **File > Save as Google Sheets**. Use the new copy from here on.
+3. In **File > Settings**, set your time zone.
+4. Copy the sheet ID from the address bar. It is the long part between `/d/` and `/edit`.
+
+Keep the sheet private. It will hold client details.
+
+## 2. Fill in the Settings tab
+
+| Setting | What to enter |
+|---|---|
+| Pilot Gmail | The Gmail address that sends the emails |
+| Test Client Email | Your first test address |
+| Test Owner Email | Your second test address |
+| Sender Name | The name at the end of emails to the owner |
+| Currency | The symbol shown before each amount |
+
+Leave Run Date and Aaj (today) alone. Catch-up Days is how long a client reminder can still go out after a missed run.
+
+## 3. Approve the emails
+
+Read the **Emails** tab and change the wording until it sounds like you. Leave words in double braces, such as `{{client_name}}`, as they are. The [template guide](../templates/emails/README.md) explains each one.
+
+## 4. Import the scenarios into Make
+
+Do this for both files in [`make/`](../make):
+
+1. Create a new scenario. Click the three dots at the top right, choose **Import blueprint**, select the file and click **Save**. Make's [blueprint guide](https://help.make.com/blueprints) has more detail.
+2. Open each Google Sheets module, connect your Google account, and replace `YOUR_SPREADSHEET_ID` with your sheet ID.
+3. Open the Gmail module and connect the Gmail account that sends the emails.
+4. Set the schedule to every day, at 10:00 for client reminders and 10:30 for the owner check.
+5. If you are not in India, replace `Asia/Kolkata` with your time zone in every module that contains it.
+6. Save, and leave the scenario switched off.
+
+## 5. Test with your own addresses
+
+The sheet comes with eight invented invoices that use your two test addresses. Their due dates move with today's date, so the test works on any day.
+
+Run each scenario once by hand. You should get 4 reminders at the client address, and 2 emails at the owner address: a 30-day alert and a day-before check. Check that:
+
+- the emails are not in spam
+- the name, amount, due date and payment link are correct
+- replying to a client reminder addresses the owner
+- the `Received` and `Paused` invoices got no email
+- running the client reminders again sends nothing
+
+## 6. Add real invoices
+
+1. Clear columns A to L of the test rows. Don't delete the rows, because columns M to V hold the formulas.
+2. Enter one invoice per row in columns A to J:
 
 | Column | What to enter |
 |---|---|
-| Client | Client or company name |
-| Email | Where the reminder goes |
+| Owner, Business, Owner Email | Who sent the invoice. Client replies go to this email. |
+| Client, Client Email | Who has to pay |
 | Invoice No | A different number for every invoice |
 | Amount | Number only, without a currency symbol |
 | Due Date | `YYYY-MM-DD` |
-| Payment Link | Your own link for this invoice |
+| Payment Link | The owner's own link for this invoice |
 | Status | `Pending`, `Received` or `Paused` |
-| Reminders Sent | Start with `0`; updated automatically later |
-| Last Sent | Leave empty; updated automatically later |
 
-4. Select the Status column and add a dropdown with `Pending`, `Received` and `Paused`.
+3. Look at **Aaj Bhejna Hai?** (send today?). A red cell names what is wrong, for example `EMAIL MISSING` or `DATE GALAT` (wrong date). That invoice is not emailed until you fix it.
+4. Switch both scenarios on.
 
-Use one currency per sheet during the pilot.
+The formulas reach row 301. For more invoices, copy columns M to V further down.
 
-## 2. Approve the emails
+## Every day
 
-Read the files in [`templates/emails/`](../templates/emails) and change the wording until it sounds like you. Words in double braces, such as `{{client_name}}`, are filled in for each invoice. The [template guide](../templates/emails/README.md) explains each one.
-
-## 3. Connect Make (not available yet)
-
-The planned scenario runs every day at 10:00:
-
-1. Read the invoices with status `Pending`.
-2. Work out how many days each one is before or after its due date.
-3. Send the matching email through Gmail.
-4. Add 1 to Reminders Sent and write today's date in Last Sent.
-5. At 30 days late, email you instead of the client.
-
-The export and import steps will be added to [`make/`](../make) when the scenario is ready.
-
-## 4. Test before using real clients
-
-Use only your own email addresses first. Check that:
-
-- each email arrives on the right day, and not in spam
-- the name, amount, due date and payment link are correct
-- a reply reaches your inbox
-- `Received` and `Paused` both stop the reminders
-- the same reminder is never sent twice
+- When an owner replies "Paid", change the status to `Received`.
+- Use `Paused` to stop reminders for a while.
+- Check the Problem column. Text there means an email was refused on that date.
 
 ## Keep client data private
 
-Your sheet holds client details, so share it only with people who need it. Never upload it to GitHub.
+Share the sheet only with people who need it, and never upload it to GitHub.

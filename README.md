@@ -2,7 +2,7 @@
 
 Polite, scheduled email reminders for unpaid invoices, driven by a simple spreadsheet.
 
-**Status: planning.** Nothing here runs yet. This repository currently holds the requirements, email templates and sample data.
+**Status: pilot.** The Google Sheets, Make and Gmail version has been tested with invented invoices, and has no real users yet. The web app has not been started. To run the pilot yourself, follow the [setup guide](docs/setup-guide.md).
 
 ## The problem
 
@@ -22,6 +22,7 @@ Freelancers, small agencies and consultants often get paid late. Following up me
 | 1 day late | Client | [Reminder](templates/emails/2-one-day-late.md) |
 | 7 days late | Client | [Direct follow-up](templates/emails/3-seven-days-late.md) |
 | 15 days late | Client | [Firm final reminder](templates/emails/4-fifteen-days-late.md) |
+| The day before each client email | You, not the client | [Has this been paid?](templates/emails/6-day-before-check-owner.md) |
 | 30 days late | You, not the client | [Time to call](templates/emails/5-thirty-days-late-owner.md) |
 
 ## What it will not do
@@ -41,10 +42,11 @@ Freelancers, small agencies and consultants often get paid late. Following up me
 | Path | Contents |
 |---|---|
 | [`docs/requirements.md`](docs/requirements.md) | What the first version must do |
-| [`docs/setup-guide.md`](docs/setup-guide.md) | How to prepare your sheet for the pilot |
-| [`templates/sample-invoices.csv`](templates/sample-invoices.csv) | Invented invoices for testing |
+| [`docs/setup-guide.md`](docs/setup-guide.md) | How to run the pilot yourself |
+| [`templates/invoice-reminder-sheet.xlsx`](templates/invoice-reminder-sheet.xlsx) | The pilot sheet, with formulas and invented invoices |
+| [`templates/sample-invoices.csv`](templates/sample-invoices.csv) | Invented invoices in the web app's planned upload format |
 | [`templates/emails/`](templates/emails) | The reminder emails |
-| [`make/`](make) | Reserved for the Make scenario export |
+| [`make/`](make) | The two Make scenarios, ready to import |
 | [`app/`](app) | Reserved for the web app |
 
 ## Privacy

@@ -2,11 +2,11 @@
 
 **To:** client
 
-**Subject:** Invoice {{invoice_no}} is now 7 days overdue
+**Subject:** Invoice {{invoice_no}} is now {{days_late}} days overdue
 
 Hi {{client_name}},
 
-Invoice {{invoice_no}} for {{amount}} was due on {{due_date}} and is now 7 days overdue.
+Invoice {{invoice_no}} for {{amount}} was due on {{due_date}} and is now {{days_late}} days overdue.
 
 Could you please pay it this week, or reply with the date I can expect payment?
 

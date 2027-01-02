@@ -1,6 +1,6 @@
 # Email templates
 
-Four emails for the client and one alert for the owner. Read and edit them before any are sent.
+Four emails for the client, and two for the owner: a check the day before each client email, and an alert at 30 days late. The pilot sheet holds its own copy in the **Emails** tab, so edit the wording there. Read and edit them before any are sent.
 
 | Placeholder | Filled with |
 |---|---|
@@ -10,8 +10,10 @@ Four emails for the client and one alert for the owner. Read and edit them befor
 | `{{due_date}}` | Due Date |
 | `{{payment_link}}` | Payment Link |
 | `{{client_email}}` | Email (owner alert only) |
+| `{{days_late}}` | Days since the due date |
+| `{{sender_name}}` | Sender Name in the Settings tab (owner emails only) |
 | `{{last_sent}}` | Last Sent (owner alert only) |
 | `{{owner_name}}` | Your name |
 | `{{business_name}}` | Your business name |
 
-Send the emails from the owner's own address, so that replies reach them directly.
+In the pilot, one Gmail account sends every email. Client emails carry the owner's address as Reply-To, so replies reach the owner directly.

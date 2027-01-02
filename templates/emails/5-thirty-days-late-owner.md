@@ -6,12 +6,15 @@
 
 Hi {{owner_name}},
 
-Invoice {{invoice_no}} for {{amount}} is now 30 days overdue. {{client_name}} will not get any more automatic reminders for it.
+Invoice {{invoice_no}} for {{amount}} is now {{days_late}} days overdue. {{client_name}} will not get any more automatic reminders for it.
 
-- Due date: {{due_date}}
-- Last reminder sent: {{last_sent}}
-- Client email: {{client_email}}
+Due date: {{due_date}}
+Last reminder sent: {{last_sent}}
+Client email: {{client_email}}
 
 A phone call is the best next step. Ask for a payment date and write it down.
 
-If you've already been paid, change the status to Received.
+If you've already been paid, just reply to this email and we'll mark it as received.
+
+Regards,
+{{sender_name}}

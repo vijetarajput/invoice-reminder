@@ -7,11 +7,12 @@
 credentials*.json
 token*.json
 
-# Real client data: only the invented sample may be committed
+# Real client data: only the invented samples may be committed
 *.csv
 *.xlsx
 *.xls
 !templates/sample-invoices.csv
+!templates/invoice-reminder-sheet.xlsx
 
 # Dependencies and builds
 node_modules/
