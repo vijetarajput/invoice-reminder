@@ -22,8 +22,8 @@ Freelancers, small agencies and consultants often get paid late. Following up me
 | 1 day late | Client | [Reminder](templates/emails/2-one-day-late.md) |
 | 7 days late | Client | [Direct follow-up](templates/emails/3-seven-days-late.md) |
 | 15 days late | Client | [Firm final reminder](templates/emails/4-fifteen-days-late.md) |
-| The day before each client email | You, not the client | [Has this been paid?](templates/emails/6-day-before-check-owner.md) |
-| 30 days late | You, not the client | [Time to call](templates/emails/5-thirty-days-late-owner.md) |
+| The day before each client email | You, not the client | [Has this been paid?](templates/emails/6-day-before-check-sender.md) |
+| 30 days late | You, not the client | [Time to call](templates/emails/5-thirty-days-late-sender.md) |
 
 ## What it will not do
 

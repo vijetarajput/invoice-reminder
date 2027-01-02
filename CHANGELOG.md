@@ -15,6 +15,10 @@ Notable changes to this project are listed here, newest first.
 
 - Overdue emails now show the actual number of days late
 - All pilot users share one private sheet, instead of one sheet each
+- The sheet, its guide and the Make scenarios are fully in English
+- The person who sent the invoice is now called the sender, not the owner, in the sheet, emails and docs
+- The Pilot Gmail setting is now called Send-From Email, and the setup guide explains where replies go
+- The setup guide starts with a short "How it works" section, and the Make steps are simpler
 
 ### Fixed (2027-01-02)
 

@@ -13,5 +13,5 @@ Please make the payment now using this link: {{payment_link}}
 If you can't pay the full amount, or you disagree with the invoice, please reply within 3 working days so we can agree on a way forward. Otherwise, I will contact you directly.
 
 Regards,
-{{owner_name}}
+{{sender_name}}
 {{business_name}}

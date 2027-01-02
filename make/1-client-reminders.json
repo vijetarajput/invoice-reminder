@@ -18,7 +18,7 @@
         "designer": {
           "x": 0,
           "y": 0,
-          "name": "Aaj ki date likho"
+          "name": "Write today's date"
         }
       }
     },
@@ -50,7 +50,7 @@
         "designer": {
           "x": 300,
           "y": 0,
-          "name": "Aaj Bhejna Hai = YES"
+          "name": "Send Today = YES"
         }
       }
     },
@@ -60,7 +60,7 @@
       "version": 4,
       "parameters": {},
       "filter": {
-        "name": "Row mili?",
+        "name": "Row found?",
         "conditions": [
           [
             {
@@ -88,7 +88,7 @@
         "designer": {
           "x": 600,
           "y": 0,
-          "name": "Reminder bhejo"
+          "name": "Send reminder"
         }
       },
       "onerror": [
@@ -102,14 +102,14 @@
             "spreadsheetId": "YOUR_SPREADSHEET_ID",
             "sheetId": "Invoices",
             "cell": "L{{2.`__ROW_NUMBER__`}}",
-            "value": "{{formatDate(now; \"DD MMM\"; \"Asia/Kolkata\")}}: email nahi gaya",
+            "value": "{{formatDate(now; \"DD MMM\"; \"Asia/Kolkata\")}}: email not sent",
             "valueInputOption": "RAW"
           },
           "metadata": {
             "designer": {
               "x": 900,
               "y": 300,
-              "name": "Problem likho"
+              "name": "Note the problem"
             }
           }
         },
@@ -145,7 +145,7 @@
         "designer": {
           "x": 900,
           "y": 0,
-          "name": "Last Sent likho"
+          "name": "Write Last Sent"
         }
       }
     }
