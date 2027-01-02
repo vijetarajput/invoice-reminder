@@ -1,8 +1,0 @@
-Client,Email,Invoice No,Amount,Due Date,Payment Link,Status,Reminders Sent,Last Sent
-Sample Studio,accounts@sample-studio.example,INV-001,12000,2027-01-04,https://pay.example.com/INV-001,Pending,0,
-Demo Traders,billing@demo-traders.example,INV-002,50000,2026-12-31,https://pay.example.com/INV-002,Pending,1,2026-12-28
-Example Consulting,finance@example-consulting.example,INV-003,30000,2026-12-25,https://pay.example.com/INV-003,Pending,2,2026-12-26
-Test Marketing,hello@test-marketing.example,INV-004,18500,2026-12-17,https://pay.example.com/INV-004,Pending,3,2026-12-24
-Placeholder Labs,pay@placeholder-labs.example,INV-005,42000,2026-12-02,https://pay.example.com/INV-005,Pending,4,2026-12-17
-Mock Designs,team@mock-designs.example,INV-006,9000,2026-12-20,https://pay.example.com/INV-006,Received,1,2026-12-17
-Fictional Foods,office@fictional-foods.example,INV-007,27500,2026-12-22,https://pay.example.com/INV-007,Paused,2,2026-12-23
