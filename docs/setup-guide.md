@@ -34,8 +34,8 @@ Keep the sheet private. It will hold client details.
 | Setting | What to enter |
 |---|---|
 | Send-From Email | The Gmail address that sends every email. It must be the account you connect in Make in step 4. |
-| Test Client Email | Your first test address |
-| Test Sender Email | Your second test address |
+| Client Email | Your first test address. Only the test rows use it. |
+| Client's Reply to Email | Your second test address. Only the test rows use it, as their Sender Email. |
 | Send-From Name | The name, not an address, at the end of emails to the sender |
 | Currency | The symbol shown before each amount |
 
@@ -87,7 +87,7 @@ These two files have not been import-tested yet. If something looks different, M
 
 The sheet comes with eight invented invoices that use your two test addresses. Their due dates move with today's date, so the test works on any day.
 
-Open each scenario and click **Run once**. You should get 4 reminders at the client address, and 2 emails at the test sender address: a 30-day alert and a day-before check. Check that:
+Open each scenario and click **Run once**. You should get 4 reminders at the Client Email address, and 2 emails at the Client's Reply to Email address: a 30-day alert and a day-before check. Check that:
 
 - the emails are not in spam
 - the name, amount, due date and payment link are correct
