@@ -16,4 +16,4 @@ Four emails for the client, and two for the owner: a check the day before each c
 | `{{owner_name}}` | Your name |
 | `{{business_name}}` | Your business name |
 
-In the pilot, one Gmail account sends every email. Client emails carry the owner's address as Reply-To, so replies reach the owner directly.
+In the pilot, one Gmail account, the Sender Email, sends every email. Client emails carry the owner's address as Reply-To, so replies reach the owner directly. Owner replies, such as "Paid", go to the Sender Email.
