@@ -1,0 +1,17 @@
+# 30 days late: alert to the owner
+
+**To:** owner. The client does not receive this email.
+
+**Subject:** Time to call {{client_name}} about invoice {{invoice_no}}
+
+Hi {{owner_name}},
+
+Invoice {{invoice_no}} for {{amount}} is now 30 days overdue. {{client_name}} will not get any more automatic reminders for it.
+
+- Due date: {{due_date}}
+- Last reminder sent: {{last_sent}}
+- Client email: {{client_email}}
+
+A phone call is the best next step. Ask for a payment date and write it down.
+
+If you've already been paid, change the status to Received.
