@@ -2,11 +2,11 @@
 
 **To:** client
 
-**Subject:** Payment needed: invoice {{invoice_no}} is 15 days overdue
+**Subject:** Payment needed: invoice {{invoice_no}} is {{days_late}} days overdue
 
 Hi {{client_name}},
 
-I've written to you about invoice {{invoice_no}} for {{amount}}, which was due on {{due_date}}. It is now 15 days overdue.
+I've written to you about invoice {{invoice_no}} for {{amount}}, which was due on {{due_date}}. It is now {{days_late}} days overdue.
 
 Please make the payment now using this link: {{payment_link}}
 

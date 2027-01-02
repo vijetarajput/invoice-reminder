@@ -48,9 +48,9 @@ The first version uses simple rules based on days late, amount, and how often th
 
 ## Pilot
 
-The pilot uses Google Sheets, Make and Gmail, with a separate sheet and setup for each user. It covers the reminder schedule, the rules above, and a basic summary inside the sheet. Login, file upload, AI drafting and risk levels wait for the web app.
+The pilot uses one private Google Sheet for all pilot users, two Make scenarios and one Gmail account. It covers the reminder schedule and the rules above, and asks the owner the day before each client email whether the invoice has been paid. Login, file upload, AI drafting and risk levels wait for the web app.
 
-Make runs once a day at 10:00. If a run is missed, a reminder due that day could be skipped, so the pilot needs a way to notice failed runs.
+Make sends reminders once a day at 10:00 and owner checks at 10:30. If a run is missed, a client reminder can still go out up to 2 days later. The 30-day owner alert goes out on the next run. A missed owner check is not sent again.
 
 ## Out of scope for version 1
 
@@ -71,6 +71,6 @@ Money received after a reminder was not necessarily caused by it, so compare bef
 ## Open questions
 
 - Do the target users send invoices by email or on WhatsApp?
-- Should the owner be asked "Has this been paid?" the day before each reminder?
+- Do owners find the "Has this been paid?" check the day before each reminder useful?
 - Does one sheet need to support more than one currency?
 - What would users pay for a hosted version?

@@ -1,0 +1,170 @@
+{
+  "name": "Invoice reminder 1: client reminders",
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-sheets:updateCell",
+      "version": 2,
+      "parameters": {},
+      "mapper": {
+        "select": "map",
+        "spreadsheetId": "YOUR_SPREADSHEET_ID",
+        "sheetId": "Settings",
+        "cell": "B2",
+        "value": "{{formatDate(now; \"YYYY-MM-DD\"; \"Asia/Kolkata\")}}",
+        "valueInputOption": "USER_ENTERED"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Aaj ki date likho"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "google-sheets:filterRows",
+      "version": 2,
+      "parameters": {},
+      "mapper": {
+        "from": "drive",
+        "spreadsheetId": "YOUR_SPREADSHEET_ID",
+        "sheetId": "Invoices",
+        "includesHeaders": true,
+        "tableFirstRow": "A1:Z1",
+        "filter": [
+          [
+            {
+              "a": "O",
+              "o": "text:equal",
+              "b": "YES"
+            }
+          ]
+        ],
+        "valueRenderOption": "FORMATTED_VALUE",
+        "dateTimeRenderOption": "FORMATTED_STRING",
+        "limit": 100
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Aaj Bhejna Hai = YES"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "parameters": {},
+      "filter": {
+        "name": "Row mili?",
+        "conditions": [
+          [
+            {
+              "a": "{{2.`__ROW_NUMBER__`}}",
+              "o": "exist"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "to": [
+          "{{2.`16`}}"
+        ],
+        "subject": "{{2.`18`}}",
+        "bodyType": "rawHtml",
+        "content": "{{replace(escapeHTML(2.`19`); \"/\\n/g\"; \"<br>\")}}",
+        "emailHeaders": [
+          {
+            "key": "Reply-To",
+            "value": "{{2.`17`}}"
+          }
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Reminder bhejo"
+        }
+      },
+      "onerror": [
+        {
+          "id": 5,
+          "module": "google-sheets:updateCell",
+          "version": 2,
+          "parameters": {},
+          "mapper": {
+            "select": "map",
+            "spreadsheetId": "YOUR_SPREADSHEET_ID",
+            "sheetId": "Invoices",
+            "cell": "L{{2.`__ROW_NUMBER__`}}",
+            "value": "{{formatDate(now; \"DD MMM\"; \"Asia/Kolkata\")}}: email nahi gaya",
+            "valueInputOption": "RAW"
+          },
+          "metadata": {
+            "designer": {
+              "x": 900,
+              "y": 300,
+              "name": "Problem likho"
+            }
+          }
+        },
+        {
+          "id": 6,
+          "module": "builtin:Ignore",
+          "version": 1,
+          "parameters": {},
+          "mapper": {},
+          "metadata": {
+            "designer": {
+              "x": 1200,
+              "y": 300
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "module": "google-sheets:updateCell",
+      "version": 2,
+      "parameters": {},
+      "mapper": {
+        "select": "map",
+        "spreadsheetId": "YOUR_SPREADSHEET_ID",
+        "sheetId": "Invoices",
+        "cell": "K{{2.`__ROW_NUMBER__`}}",
+        "value": "{{formatDate(now; \"YYYY-MM-DD\"; \"Asia/Kolkata\")}}",
+        "valueInputOption": "USER_ENTERED"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0,
+          "name": "Last Sent likho"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

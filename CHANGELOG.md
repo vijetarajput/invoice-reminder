@@ -4,6 +4,27 @@ Notable changes to this project are listed here, newest first.
 
 ## Unreleased
 
+### Added (2027-01-02)
+
+- Pilot sheet template with formulas and eight invented invoices
+- Two Make scenarios: daily client reminders, and a check email to the owner the day before
+- Owner check email
+- Setup guide for running the pilot
+
+### Changed (2027-01-02)
+
+- Overdue emails now show the actual number of days late
+- All pilot users share one private sheet, instead of one sheet each
+
+### Fixed (2027-01-02)
+
+- Make no longer reports an error on days when there is nothing to send
+
+### Tested (2027-01-02)
+
+- First pilot test with invented invoices: 6 emails sent, 4 to the test client and 2 to the test owner
+- Invoices marked Received or Paused got no email, and a second run sent no repeats
+
 ### Added (2027-01-01)
 
 - Project structure, README and MIT license
