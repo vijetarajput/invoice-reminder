@@ -1,6 +1,6 @@
 # Requirements
 
-Status: draft, 1 January 2027. To be updated after the first user interviews.
+Status: draft, 2 January 2027. To be updated after the first user interviews.
 
 ## Goal
 
@@ -8,21 +8,19 @@ Help a small business get paid sooner by sending the right reminder on the right
 
 ## Who it is for
 
-Freelancers, IT and marketing agencies, and consultants who send invoices by email. Shops and wholesalers who work mainly on WhatsApp are not the focus of the first version.
+Freelancers, IT and marketing agencies, and consultants who send invoices by email. Shops and wholesalers who work mainly on WhatsApp are not the focus.
 
-## Scope of version 1
+## Scope
 
-One company, one role. Everyone who logs in sees the same data.
+A private Google Sheet, two Make scenarios and one Gmail account.
 
 | # | Feature | Done when |
 |---|---|---|
-| 1 | Login | Only people from the company can open the tool |
-| 2 | Excel/CSV upload | Client, email, invoice number, amount and due date are imported, and rows with missing or invalid values are listed with the reason |
-| 3 | Today's list | Every unpaid invoice shows days late, amount and risk level, with the most urgent first |
-| 4 | Automatic email reminders | Each reminder goes out once, on its scheduled day, with the payment link |
-| 5 | AI-drafted messages | The tone goes from polite to firm, and no wording is sent until the sender has approved the template |
-| 6 | Received and Paused | Selecting either one stops all later reminders for that invoice |
-| 7 | Dashboard | Shows the total outstanding, total late and total received |
+| 1 | Invoice list | Each invoice is one row, and a row with a missing or invalid value shows the reason and is not emailed |
+| 2 | Automatic email reminders | Each reminder goes out once, on its scheduled day, with the payment link |
+| 3 | Check with the sender | The day before each client email, the sender is asked whether the invoice has been paid |
+| 4 | Editable wording | The wording of every email can be changed in the sheet |
+| 5 | Received and Paused | Selecting either one stops all later reminders for that invoice |
 
 ## Reminder schedule
 
@@ -42,22 +40,16 @@ One company, one role. Everyone who logs in sees the same data.
 - The client pays the business directly. The tool never receives or holds money.
 - Real client data is never stored in this repository.
 
-## Risk level
-
-The first version uses simple rules based on days late, amount, and how often the client has paid late before. The exact limits will be set with pilot users.
-
-## Pilot
-
-The pilot uses one private Google Sheet for all pilot users, two Make scenarios and one Gmail account. It covers the reminder schedule and the rules above, and asks the sender the day before each client email whether the invoice has been paid. Login, file upload, AI drafting and risk levels wait for the web app.
+## Daily runs
 
 Make sends reminders once a day at 10:00 and sender checks at 10:30. If a run is missed, a client reminder can still go out up to 2 days later. The 30-day alert goes out on the next run. A missed sender check is not sent again.
 
-## Out of scope for version 1
+## Out of scope
 
-- WhatsApp (planned for version 2)
+- WhatsApp
 - Collecting payments
 - Creating invoices, or accounting
-- Several companies in one installation
+- Login, file upload and a dashboard
 - A mobile app
 
 ## What to measure
@@ -73,4 +65,3 @@ Money received after a reminder was not necessarily caused by it, so compare bef
 - Do the target users send invoices by email or on WhatsApp?
 - Do senders find the "Has this been paid?" check the day before each reminder useful?
 - Does one sheet need to support more than one currency?
-- What would users pay for a hosted version?

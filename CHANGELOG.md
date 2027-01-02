@@ -19,6 +19,11 @@ Notable changes to this project are listed here, newest first.
 - The person who sent the invoice is now called the sender, not the owner, in the sheet, emails and docs
 - The Pilot Gmail setting is now called Send-From Email, and the setup guide explains where replies go
 - The setup guide starts with a short "How it works" section, and the Make steps are simpler
+- This repository now covers only the Google Sheets and Make version, so the README and requirements no longer describe a web app
+
+### Removed (2027-01-02)
+
+- The empty `app/` folder, and the sample CSV in the web app's planned format
 
 ### Fixed (2027-01-02)
 
