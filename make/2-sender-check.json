@@ -1,5 +1,5 @@
 {
-  "name": "Invoice reminder 2: owner check, one day before",
+  "name": "Invoice reminder 2: sender check, one day before",
   "flow": [
     {
       "id": 1,
@@ -82,7 +82,7 @@
         "designer": {
           "x": 600,
           "y": 0,
-          "name": "Ask the owner"
+          "name": "Ask the sender"
         }
       },
       "onerror": [
@@ -96,7 +96,7 @@
             "spreadsheetId": "YOUR_SPREADSHEET_ID",
             "sheetId": "Invoices",
             "cell": "L{{2.`__ROW_NUMBER__`}}",
-            "value": "{{formatDate(now; \"DD MMM\"; \"Asia/Kolkata\")}}: owner check email not sent",
+            "value": "{{formatDate(now; \"DD MMM\"; \"Asia/Kolkata\")}}: sender check email not sent",
             "valueInputOption": "RAW"
           },
           "metadata": {

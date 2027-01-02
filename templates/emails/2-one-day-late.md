@@ -13,5 +13,5 @@ You can pay here: {{payment_link}}
 If the payment is already on its way, thank you, and no reply is needed.
 
 Best regards,
-{{owner_name}}
+{{sender_name}}
 {{business_name}}

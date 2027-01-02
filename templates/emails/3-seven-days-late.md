@@ -15,5 +15,5 @@ Payment link: {{payment_link}}
 If something about the invoice needs to be corrected, let me know and I'll sort it out.
 
 Regards,
-{{owner_name}}
+{{sender_name}}
 {{business_name}}

@@ -13,5 +13,5 @@ You can pay here: {{payment_link}}
 If you have any questions about the invoice, just reply to this email. If you've already paid, thank you, and please ignore this message.
 
 Best regards,
-{{owner_name}}
+{{sender_name}}
 {{business_name}}
